@@ -34,10 +34,10 @@ for dir_now in dir_list:
 #The created files can then be reused for further runs.
 #construct table from Miho Ishigaki's data files
 ### CAUTION: data for this function not public. See README file. ###
-#constructmiho()
+constructmiho()
 
 #construct mask from Miho Ishigaki's compilation of observed EMP stars
-#mask_miho()
+mask_miho()
 
 
 FI_SVM = np.zeros((N_ratios,2))

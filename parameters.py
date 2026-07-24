@@ -23,12 +23,12 @@ fCV2 = 0.3
 
 
 #Which set of theoretical SN yields?
-#SNset = "Miho18"
-SNset = "HW10"
+SNset = "Miho18"
+#SNset = "HW10"
 
 #Which set of observed EMP stars?
-#EMPset = "Miho18"
-EMPset = "Saga19"
+EMPset = "Miho18"
+#EMPset = "Saga19"
 #EMPset = "MihoSaga"
 #EMPset = "User-defined"
 
