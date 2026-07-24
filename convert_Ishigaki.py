@@ -13,7 +13,7 @@ def constructmiho():
     Chi2Min = my_data[:,4]
     Chi2Mean = my_data[:,6]
     Chi2Median = my_data[:,7]
-    MyMask = (Chi2Mean < 15.1)#Mean
+    MyMask = (Chi2Mean < 15.1) # Mean
 
     chi = MyChi[MyMask]
     mass = list(my_data[MyMask,0])

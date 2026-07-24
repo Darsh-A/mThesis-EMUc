@@ -1,3 +1,9 @@
 .opencode/
 __pycache__/
 .venv/
+.opencode
+
+# Data files
+data/apjaab95ft3_mrt/
+data/pickle/
+data/pop3_yields_for_monomulti/
