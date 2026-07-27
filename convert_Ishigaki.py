@@ -13,7 +13,7 @@ def constructmiho():
     Chi2Min = my_data[:,4]
     Chi2Mean = my_data[:,6]
     Chi2Median = my_data[:,7]
-    MyMask = (Chi2Mean < 15.1) # Mean
+    MyMask = (Chi2Mean < 15.1)#Mean
 
     chi = MyChi[MyMask]
     mass = list(my_data[MyMask,0])
@@ -179,7 +179,7 @@ def EMP_miho():
     data_upperLimit = np.genfromtxt('data/AllStarsFeH-3.0_NoOverlap.txt',usecols=(3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60),delimiter=',',dtype=int).T
     
     names = data_Names[0].astype('unicode')
-    FeH = data_Names[1].astype(float)
+    FeH = data_Names[1].astype(np.float)
     
     #number of lines: -1 if upper limit, 0 if not avail
     #for: Fe C N O Na Mg Al Si Ca Sc TiI TiII CrI CrII Mn Co Ni Zn Sr Ba

@@ -1,6 +1,6 @@
 import numpy as np
 #augmenting mock data size by factor 2^expo
-expo = 4
+expo = 6
 
 #SVM Dimension
 Ndim = 4

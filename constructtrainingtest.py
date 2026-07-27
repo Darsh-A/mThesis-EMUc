@@ -80,10 +80,7 @@ def constructdata(expo,NSN_now):
                 mSum2 = np.sum(m_mono_shuffle[j,idx_use])
                 f_faint[j] = np.min([mSum1,mSum2])/(mSum1+mSum2)
             np.save("results/f_faint",f_faint)
-        
-        # *Darsh: Weighted Mass multi-enriched
-        # f_PISN = np.random.uniform(0.6, 0.95, size=(Nlines,1))  # *Darsh: Check Chiaki & Tominaga 2020
-        # m_multi = f_PISN * m_multi + (1 - f_PISN) * m_mono_shuffle
+
         m_multi = m_multi+m_mono_shuffle
         print("m_multi now contains combination of how many SNe?",i+2)
     m_mm = m_multi

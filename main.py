@@ -5,7 +5,7 @@ import multiprocessing
 #matplotlib.use('pdf')#to enable X11forward
 matplotlib.use('TkAgg')
 
-from constructtrainingtest import constructdata, getmask  # *Darsh
+from constructtrainingtest import constructdata
 from convert_Ishigaki import constructmiho, mask_miho
 from parameters import expo, NSNe, ratios, N_ratios, Ndim, N_rand
 from AbundInRange import InRange
@@ -34,10 +34,10 @@ for dir_now in dir_list:
 #The created files can then be reused for further runs.
 #construct table from Miho Ishigaki's data files
 ### CAUTION: data for this function not public. See README file. ###
-constructmiho()
+#constructmiho()
 
 #construct mask from Miho Ishigaki's compilation of observed EMP stars
-mask_miho()
+#mask_miho()
 
 
 FI_SVM = np.zeros((N_ratios,2))
@@ -62,21 +62,6 @@ if (os.path.isfile(SVM_file)):
     N_abund = len(SVM_list)
     for SVM_now in SVM_list:
         list_abundances.append(SVM_now[2])
-
-    # *Darsh: build training data structures for histogram plots
-    data_train = load_data("Train", NSNe)
-    data_train_orig = []
-    mask_train_orig = []
-    SN_train_orig = []
-    for i in range(NSNe):
-        data_train_orig.append([data_train[i]])
-        mask_now, _ = getmask(len(data_train[i]), N_ratios)
-        mask_train_orig.append([mask_now])
-        if i == 0:
-            SN_train_orig.append([np.full(len(data_train[i]), 1)])
-        else:
-            SN_train_orig.append([np.full(len(data_train[i]), 2)])
-
 else:
     #construct training and test data
     if (os.path.isfile("results/XFe_m_Train_expo"+str(expo)+"_NSN"+str(NSNe)+".dat")):
@@ -93,19 +78,6 @@ else:
     #list of training data of length NSNe
     data_train = load_data("Train",NSNe)
     data_CV1   = load_data("CV1",NSNe)
-
-    # *Darsh: build training data structures for histogram plots
-    data_train_orig = []
-    mask_train_orig = []
-    SN_train_orig = []
-    for i in range(NSNe):
-        data_train_orig.append([data_train[i]])
-        mask_now, _ = getmask(len(data_train[i]), N_ratios)
-        mask_train_orig.append([mask_now])
-        if i == 0:
-            SN_train_orig.append([np.full(len(data_train[i]), 1)])
-        else:
-            SN_train_orig.append([np.full(len(data_train[i]), 2)])
     #list with lists of style [(idx_tuple),observability]
     #list_abundances = get_rand_abundances(Ndim=Ndim)
     #list_abundances = get_3D_abundances()
@@ -170,8 +142,6 @@ else:
         pool = multiprocessing.Pool(n_jobs)
         clf_parallel_temp = pool.map(SVM_parallel,MyList)
         pool.close()
-        # *Darsh: closing zombie accumulation
-        pool.join()
 
         #check if parallel has messed up order
         clf_parallel = []
@@ -247,10 +217,10 @@ else:
         print("Mean Accuracy:",np.mean(listNow))
         print("Median Accuracy:",np.median(listNow))
 
-        plt.hist(acc_CV_list,label="Acc. cross-validation",alpha=0.5)
-        plt.legend()
-        plt.tight_layout()
-        plt.savefig("plots/Acc_SVM_hist.pdf")
+        #plt.hist(acc_CV_list,label="Acc. cross-validation",alpha=0.5)
+        #plt.legend()
+        #plt.tight_layout()
+        #plt.savefig("plots/Acc_SVM_hist.pdf")
 
 
 
@@ -337,7 +307,7 @@ else:
 
         MyList = []
         MyIdx = []
-        pool = multiprocessing.Pool(4)
+        pool = multiprocessing.Pool(64)
         for i,X in enumerate(CV2[:,abundances]):
             if(p_obs > np.random.rand()):# assume all are observable? change here to True
                 MyList.append([X,SVM_now,ratios_now])#put all arguments into one list
@@ -347,7 +317,6 @@ else:
 
         MyResult = pool.map(doBootstrap,MyList)
         pool.close()
-        pool.join()
         for i,j in enumerate(MyIdx):#put into correct position of array
             CV2_pred[j,2:] += MyResult[i]
 
@@ -379,6 +348,6 @@ else:
     Confusion(CV2_classes,MyPred)
 
 f_mono = 0.5
-EvalEMP_SVM(list_abundances,SVM_list,f_mono, data_train_orig, mask_train_orig, SN_train_orig)  # *Darsh
+EvalEMP_SVM(list_abundances,SVM_list,f_mono)
 
 print("### CODE FINISHED SUCCESSFULLY ###")

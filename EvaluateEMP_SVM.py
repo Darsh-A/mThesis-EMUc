@@ -10,7 +10,7 @@ from AbundInRange import InRange
 from SVM_utilities import get_prob, MyPrediction
 from GetUncertainty import doBootstrap
 
-def EvalEMP_SVM(list_abundances,SVM_list,f_mono, data_train_orig, mask_train_orig, SN_train_orig): # *Darsh
+def EvalEMP_SVM(list_abundances,SVM_list,f_mono):
 
     #plt.ioff()    
     if (EMPset == "Miho18"):
@@ -105,7 +105,7 @@ def EvalEMP_SVM(list_abundances,SVM_list,f_mono, data_train_orig, mask_train_ori
             file.write(reference[i]+" \n")
         file.close()
 
-    if(True):
+    if(False):
 #plot comparison histograms to compare observed abundances with those used for training
         train_data0 = data_train_orig[0][0]
         mask_data0 = mask_train_orig[0][0]
