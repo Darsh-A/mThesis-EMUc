@@ -8,6 +8,15 @@ Best Guess Predictions:
 Nmono: 155.0  N_multi: 307.0    f_mono: 0.3354978354978355
 Nnot: 0.0
 
+#### 2D results
+Results from Bootstrap sampling are an average over many realisations:
+BOOTSTRAP: fmono = 20.902707417768433 % +/- 1.4502273409212068 %
+ 
+Best Guess Predictions:
+Nmono: 155.0  N_multi: 307.0    f_mono: 0.3354978354978355
+Nnot: 0.0
+
+---
 
 ### Normal Test
 Results from Bootstrap sampling are an average over many realisations:
@@ -17,6 +26,7 @@ Best Guess Predictions:
 Nmono: 158.0  N_multi: 304.0    f_mono: 0.341991341991342
 Nnot: 0.0
 
+---
 
 ### Original Repo
 Results from Bootstrap sampling are an average over many realisations:
