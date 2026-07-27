@@ -10,7 +10,7 @@ from AbundInRange import InRange
 from SVM_utilities import get_prob, MyPrediction
 from GetUncertainty import doBootstrap
 
-def EvalEMP_SVM(list_abundances,SVM_list,f_mono):
+def EvalEMP_SVM(list_abundances,SVM_list,f_mono,data_train_orig,mask_train_orig,SN_train_orig): # *Darsh
 
     #plt.ioff()    
     if (EMPset == "Miho18"):
