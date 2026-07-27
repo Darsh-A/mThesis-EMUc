@@ -5,7 +5,7 @@ import multiprocessing
 #matplotlib.use('pdf')#to enable X11forward
 matplotlib.use('TkAgg')
 
-from constructtrainingtest import constructdata
+from constructtrainingtest import constructdata, getmask  # *Darsh
 from convert_Ishigaki import constructmiho, mask_miho
 from parameters import expo, NSNe, ratios, N_ratios, Ndim, N_rand
 from AbundInRange import InRange
@@ -62,6 +62,21 @@ if (os.path.isfile(SVM_file)):
     N_abund = len(SVM_list)
     for SVM_now in SVM_list:
         list_abundances.append(SVM_now[2])
+
+    # *Darsh: build training data structures for histogram plots
+    data_train = load_data("Train", NSNe)
+    data_train_orig = []
+    mask_train_orig = []
+    SN_train_orig = []
+    for i in range(NSNe):
+        data_train_orig.append([data_train[i]])
+        mask_now, _ = getmask(len(data_train[i]), N_ratios)
+        mask_train_orig.append([mask_now])
+        if i == 0:
+            SN_train_orig.append([np.full(len(data_train[i]), 1)])
+        else:
+            SN_train_orig.append([np.full(len(data_train[i]), 2)])
+
 else:
     #construct training and test data
     if (os.path.isfile("results/XFe_m_Train_expo"+str(expo)+"_NSN"+str(NSNe)+".dat")):
@@ -78,6 +93,19 @@ else:
     #list of training data of length NSNe
     data_train = load_data("Train",NSNe)
     data_CV1   = load_data("CV1",NSNe)
+
+    # *Darsh: build training data structures for histogram plots
+    data_train_orig = []
+    mask_train_orig = []
+    SN_train_orig = []
+    for i in range(NSNe):
+        data_train_orig.append([data_train[i]])
+        mask_now, _ = getmask(len(data_train[i]), N_ratios)
+        mask_train_orig.append([mask_now])
+        if i == 0:
+            SN_train_orig.append([np.full(len(data_train[i]), 1)])
+        else:
+            SN_train_orig.append([np.full(len(data_train[i]), 2)])
     #list with lists of style [(idx_tuple),observability]
     #list_abundances = get_rand_abundances(Ndim=Ndim)
     #list_abundances = get_3D_abundances()
@@ -351,6 +379,6 @@ else:
     Confusion(CV2_classes,MyPred)
 
 f_mono = 0.5
-EvalEMP_SVM(list_abundances,SVM_list,f_mono)
+EvalEMP_SVM(list_abundances,SVM_list,f_mono, data_train_orig, mask_train_orig, SN_train_orig)  # *Darsh
 
 print("### CODE FINISHED SUCCESSFULLY ###")
