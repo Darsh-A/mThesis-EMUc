@@ -105,7 +105,7 @@ def EvalEMP_SVM(list_abundances,SVM_list,f_mono):
             file.write(reference[i]+" \n")
         file.close()
 
-    if(False):
+    if(True):
 #plot comparison histograms to compare observed abundances with those used for training
         train_data0 = data_train_orig[0][0]
         mask_data0 = mask_train_orig[0][0]

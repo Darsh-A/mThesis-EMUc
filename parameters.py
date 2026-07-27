@@ -1,9 +1,9 @@
 import numpy as np
 #augmenting mock data size by factor 2^expo
-expo = 6
+expo = 4
 
 #SVM Dimension
-Ndim = 4
+Ndim = 2
 
 #enrichment by up to how many SNe shall be tested? >=2
 NSNe= 5
@@ -27,9 +27,9 @@ SNset = "Miho18"
 #SNset = "HW10"
 
 #Which set of observed EMP stars?
-EMPset = "Miho18"
+#EMPset = "Miho18"
 #EMPset = "Saga19"
-#EMPset = "MihoSaga"
+EMPset = "MihoSaga"
 #EMPset = "User-defined"
 
 ElemSaved = []

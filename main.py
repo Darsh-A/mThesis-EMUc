@@ -217,10 +217,10 @@ else:
         print("Mean Accuracy:",np.mean(listNow))
         print("Median Accuracy:",np.median(listNow))
 
-        #plt.hist(acc_CV_list,label="Acc. cross-validation",alpha=0.5)
-        #plt.legend()
-        #plt.tight_layout()
-        #plt.savefig("plots/Acc_SVM_hist.pdf")
+        plt.hist(acc_CV_list,label="Acc. cross-validation",alpha=0.5)
+        plt.legend()
+        plt.tight_layout()
+        plt.savefig("plots/Acc_SVM_hist.pdf")
 
 
 
@@ -307,7 +307,7 @@ else:
 
         MyList = []
         MyIdx = []
-        pool = multiprocessing.Pool(64)
+        pool = multiprocessing.Pool(4)
         for i,X in enumerate(CV2[:,abundances]):
             if(p_obs > np.random.rand()):# assume all are observable? change here to True
                 MyList.append([X,SVM_now,ratios_now])#put all arguments into one list
