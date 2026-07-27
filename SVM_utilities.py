@@ -258,15 +258,17 @@ def get_grid(data,classes):
                     idx_now += 1
                     #coordinates[i_max].append([grid_positions[0][k],grid_positions[1][l],grid_positions[2][m]])
     elif(Ndim == 4):
-        for k in range(grid_lengths[0]):
-            for l in range(grid_lengths[1]):
-                for m in range(grid_lengths[2]):
-                    for n in range(grid_lengths[3]):
-                        if(np.max(binary_grid[k,l,m,n,:]) == 0):
-                            continue
-                        Ntot += 1
-                        i_max = np.argmax(binary_grid[k,l,m,n,:])
-                        coordinates[i_max].append([grid_positions[0][k],grid_positions[1][l],grid_positions[2][m],grid_positions[3][n]])
+        # Enable this if need be 
+        if False:
+            for k in range(grid_lengths[0]):
+                for l in range(grid_lengths[1]):
+                    for m in range(grid_lengths[2]):
+                        for n in range(grid_lengths[3]):
+                            if(np.max(binary_grid[k,l,m,n,:]) == 0):
+                                continue
+                            Ntot += 1
+                            i_max = np.argmax(binary_grid[k,l,m,n,:])
+                            coordinates[i_max].append([grid_positions[0][k],grid_positions[1][l],grid_positions[2][m],grid_positions[3][n]])
     else:
         print("ERROR!!! This dimension is not yet supported:",Ndim)
 

@@ -10,7 +10,7 @@ from convert_Ishigaki import constructmiho, mask_miho
 from parameters import expo, NSNe, ratios, N_ratios, Ndim, N_rand
 from AbundInRange import InRange
 from EvaluateEMP_SVM import EvalEMP_SVM
-from SVM_utilities import get_combinations, load_data, plot_DecisionBoundary_2D, MyPrediction
+from SVM_utilities import get_combinations, load_data, plot_DecisionBoundary_2D, MyPrediction, get_grid # *Darsh
 from SVM_utilities import p2_to_p1, write_to_file, get_rand_abundances, Confusion, get_prob
 from SVM import doSVMmagic,SVM_parallel
 from GetUncertainty import doBootstrap
@@ -34,10 +34,10 @@ for dir_now in dir_list:
 #The created files can then be reused for further runs.
 #construct table from Miho Ishigaki's data files
 ### CAUTION: data for this function not public. See README file. ###
-constructmiho()
+# constructmiho()
 
 #construct mask from Miho Ishigaki's compilation of observed EMP stars
-mask_miho()
+# mask_miho()
 
 
 FI_SVM = np.zeros((N_ratios,2))
@@ -116,7 +116,7 @@ else:
     #list_abundances = get_rand_abundances(Ndim=Ndim)
     #list_abundances = get_3D_abundances()
     if(Ndim == 2):
-        list_abundances = np.load("data/abundace_list_EMP_2D_v1.npy",allow_pickle=True)
+        list_abundances = np.load("data/abundance_list_EMP_2D_v1.npy",allow_pickle=True)
         list_abundances[0] = [(42,3), 0.5]
         list_abundances[1] = [(42,4), 0.5]
         print(list_abundances)
@@ -155,6 +155,11 @@ else:
         f_mono_train = N_train0/(N_train0+N_train1)
         print("Mono Fraction Training:",f_mono_train)
 
+        # *Darsh: run get_grid for first abundance combination
+        abu_first = list_abundances[0][0]
+        data_grid = data[:, abu_first]
+        X_grid, classes_grid = get_grid(data_grid, classes_train)
+        print("get_grid done. Grid shape:", np.shape(X_grid)) # *Darsh
 
         CV1 = data_CV1[0]
         N_CV = len(CV1[:,0])
@@ -171,7 +176,10 @@ else:
         #put all arguments into one list
         MyList = [[x,data,classes_train] for x in list_abundances ]
 
-        n_jobs = len(list_abundances)
+        if Ndim == 2:
+            n_jobs = 10
+        else:
+            n_jobs = len(list_abundances)
         print("Start parallel with #CPUs:",n_jobs)
         pool = multiprocessing.Pool(n_jobs)
         clf_parallel_temp = pool.map(SVM_parallel,MyList)
