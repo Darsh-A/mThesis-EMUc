@@ -4,7 +4,7 @@ import glob
 from parameters import L_NSN,SNset,NSNe,N_ratios,N_use,idx_use
 from parameters import MinMaxAvail,ratios,IsotopeMass,asplund_all
 from parameters import ftrain, fCV1, fCV2
-from GetUncertainty import get_scatter_th, get_scatter_obs
+from src.utils.GetUncertainty import get_scatter_th, get_scatter_obs
 
 def constructdata(expo,NSN_now):
     print("NSN_now: ",NSN_now)

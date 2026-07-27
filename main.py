@@ -5,15 +5,15 @@ import multiprocessing
 #matplotlib.use('pdf')#to enable X11forward
 matplotlib.use('TkAgg')
 
-from constructtrainingtest import constructdata, getmask # *Darsh
-from convert_Ishigaki import constructmiho, mask_miho
+from src.constructtrainingtest import constructdata, getmask # *Darsh
+from src.data_prepros.convert_Ishigaki import constructmiho, mask_miho
 from parameters import expo, NSNe, ratios, N_ratios, Ndim, N_rand
-from AbundInRange import InRange
-from EvaluateEMP_SVM import EvalEMP_SVM
-from SVM_utilities import get_combinations, load_data, plot_DecisionBoundary_2D, MyPrediction, get_grid # *Darsh
-from SVM_utilities import p2_to_p1, write_to_file, get_rand_abundances, Confusion, get_prob
-from SVM import doSVMmagic,SVM_parallel
-from GetUncertainty import doBootstrap
+from src.utils.AbundInRange import InRange
+from src.EvaluateEMP_SVM import EvalEMP_SVM
+from src.SVM_utilities import get_combinations, load_data, plot_DecisionBoundary_2D, MyPrediction, get_grid # *Darsh
+from src.SVM_utilities import p2_to_p1, write_to_file, get_rand_abundances, Confusion, get_prob
+from src.SVM import doSVMmagic,SVM_parallel
+from src.utils.GetUncertainty import doBootstrap
 from sklearn import metrics
 from matplotlib import pyplot as plt
 from matplotlib.pyplot import figure
@@ -218,8 +218,8 @@ else:
                 plt.legend()
                 plt.savefig("plots/DecisionXY_"+str(i_plot)+".png")
 
-                #plot_DecisionBoundary_2D(clf)
-                #plt.savefig("plots/DecisionBoundary_"+str(i_plot)+".png")
+                plot_DecisionBoundary_2D(clf)
+                plt.savefig("plots/DecisionBoundary_"+str(i_plot)+".png")
                 plt.clf()
 
 

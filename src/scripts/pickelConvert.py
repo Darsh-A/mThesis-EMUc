@@ -2,14 +2,14 @@ import pickle
 import os
 import pprint
 
-Miho18_Pickle_Folder = 'data/pickle'
+Miho18_Pickle_Folder = 'data/raw/pickle'
 Miho18_Pickle_Data = [f for f in os.listdir(Miho18_Pickle_Folder)]
 
 def convert_pickle_to_csv(pickle_folder, pickle_file):
     with open(os.path.join(pickle_folder, pickle_file), 'rb') as f:
         df = pickle.load(f)
     # remove the .pickle extension and add .dat
-    df.to_csv(f'data/pickle_Converted/{pickle_file[:-7]}.dat', sep='\t')
+    df.to_csv(f'data/raw/pickle_Converted/{pickle_file[:-7]}.dat', sep='\t')
 
 # for pickle_file in Miho18_Pickle_Data:
 #     convert_pickle_to_csv(Miho18_Pickle_Folder, pickle_file)
@@ -40,7 +40,7 @@ def convert_csv_to_tab(input_file, output_file):
 # convert_csv_to_tab('data/minchi2_UniqueYields.dat', 'data/minchi2_UniqueYields_tab.dat')
 
 
-def generate_yield_files(miho_folder='data/Miho18', output_folder='data/yield_mass_miho',
+def generate_yield_files(miho_folder='data/raw/Miho18', output_folder='data/yield_mass_miho',
                          chi2_file='data/minchi2_UniqueYields.dat', chi2_threshold=15.1):
     import numpy as np
 

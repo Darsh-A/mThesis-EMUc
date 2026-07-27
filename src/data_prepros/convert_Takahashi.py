@@ -27,8 +27,8 @@ def parse_element(latex_str):
 def convert_takahashi_to_tsv():
     """Convert all Takahashi PISN yield files to a single TSV file."""
     
-    input_dir = "data/Takahashi_PISN"
-    output_file = "data/takahashi_pisn_yields.tsv"
+    input_dir = "data/raw/Takahashi_PISN"
+    output_file = "data/yields/takahashi_pisn_yields.tsv"
     
     # Find all .txt files
     files = sorted(glob.glob(os.path.join(input_dir, "*.txt")))

@@ -3,7 +3,7 @@ import glob
 import csv
 from numpy import genfromtxt
 from parameters import *
-from ConvertRatios import ConvertToRatios
+from src.utils.ConvertRatios import ConvertToRatios
 
 
 def constructmiho():

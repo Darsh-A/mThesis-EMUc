@@ -11,7 +11,7 @@ import csv
 import io
 from matplotlib import pyplot as plt
 from parameters import *
-from ConvertRatios import ConvertToRatios_user
+from src.utils.ConvertRatios import ConvertToRatios_user
 
 
 def EMP_user():

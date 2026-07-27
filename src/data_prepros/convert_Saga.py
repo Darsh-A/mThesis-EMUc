@@ -7,7 +7,7 @@ import csv
 import io
 from matplotlib import pyplot as plt
 from parameters import *
-from ConvertRatios import ConvertToRatios
+from src.utils.ConvertRatios import ConvertToRatios
 
 def is_number(s):
     try:

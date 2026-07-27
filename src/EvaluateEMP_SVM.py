@@ -3,12 +3,12 @@ from parameters import up_to_elem, ratios, ElemSaved
 from parameters import N_ratios, NSNe, EMPset, expo, N_rand, Ndim
 from matplotlib import pyplot as plt
 from scipy.interpolate import CubicSpline
-from convert_Ishigaki import EMP_miho
-from convert_Saga import EMP_saga
-from convert_user import EMP_user
-from AbundInRange import InRange
-from SVM_utilities import get_prob, MyPrediction
-from GetUncertainty import doBootstrap
+from src.data_prepros.convert_Ishigaki import EMP_miho
+from src.data_prepros.convert_Saga import EMP_saga
+from src.data_prepros.convert_user import EMP_user
+from src.utils.AbundInRange import InRange
+from src.SVM_utilities import get_prob, MyPrediction
+from src.utils.GetUncertainty import doBootstrap
 
 def EvalEMP_SVM(list_abundances,SVM_list,f_mono,data_train_orig,mask_train_orig,SN_train_orig): # *Darsh
 
