@@ -9,7 +9,7 @@ from sklearn.linear_model import LogisticRegression, RidgeClassifier, SGDClassif
 
 def doSVMmagic(X, y):
     #Train the model using the training sets
-    clf = svm.SVC(C=1.0,kernel="rbf",cache_size=4096,probability=True,class_weight='balanced').fit(X, y)
+    clf = svm.SVC(C=1.0,kernel="rbf",cache_size=512,probability=True,class_weight='balanced').fit(X, y)
     return clf
 
 #random forest

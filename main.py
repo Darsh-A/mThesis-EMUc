@@ -142,6 +142,8 @@ else:
         pool = multiprocessing.Pool(n_jobs)
         clf_parallel_temp = pool.map(SVM_parallel,MyList)
         pool.close()
+        # *Darsh: closing zombie accumulation
+        pool.join()
 
         #check if parallel has messed up order
         clf_parallel = []
@@ -317,6 +319,7 @@ else:
 
         MyResult = pool.map(doBootstrap,MyList)
         pool.close()
+        pool.join()
         for i,j in enumerate(MyIdx):#put into correct position of array
             CV2_pred[j,2:] += MyResult[i]
 

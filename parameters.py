@@ -3,7 +3,7 @@ import numpy as np
 expo = 4
 
 #SVM Dimension
-Ndim = 2
+Ndim = 4
 
 #enrichment by up to how many SNe shall be tested? >=2
 NSNe= 5
