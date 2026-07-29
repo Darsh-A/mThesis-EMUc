@@ -2,6 +2,10 @@
 __pycache__/
 .venv/
 .opencode
+.commandcode
+.python-version
+AGENTS.md
+.vscode/
 
 # Data files
 data/apjaab95ft3_mrt/

@@ -155,11 +155,11 @@ else:
         f_mono_train = N_train0/(N_train0+N_train1)
         print("Mono Fraction Training:",f_mono_train)
 
-        # *Darsh: run get_grid for first abundance combination
-        abu_first = list_abundances[0][0]
-        data_grid = data[:, abu_first]
-        X_grid, classes_grid = get_grid(data_grid, classes_train)
-        print("get_grid done. Grid shape:", np.shape(X_grid)) # *Darsh
+        # # *Darsh: run get_grid for first abundance combination
+        # abu_first = list_abundances[0][0]
+        # data_grid = data[:, abu_first]
+        # X_grid, classes_grid = get_grid(data_grid, classes_train)
+        # print("get_grid done. Grid shape:", np.shape(X_grid)) # *Darsh
 
         CV1 = data_CV1[0]
         N_CV = len(CV1[:,0])
@@ -205,9 +205,10 @@ else:
                 print(ratios[abuNow])
             data_now = data[:,abundances]
             clf = clf_parallel[i] #doSVMmagic(data_now,classes_train)
-            #plot_DecisionBoundary_2D(clf)
+            # plot_DecisionBoundary_2D(clf)
             if(Ndim == 2):
                 figure(num=None, figsize=(5, 3), dpi=200, facecolor='w', edgecolor='k')
+                plot_DecisionBoundary_2D(clf)
                 plt.scatter(data_now[classes_train == 1,0],data_now[classes_train == 1,1],marker='o',facecolors='none', edgecolors="orange",label="mono-enriched",s=8)
                 plt.scatter(data_now[classes_train == 2,0],data_now[classes_train == 2,1],marker='^',facecolors='none', edgecolors="blue",label="multi-enriched",s=8)
                 plt.xlabel(ratios[abundances[0]].astype('U7'))
@@ -216,10 +217,18 @@ else:
                 #plt.ylim([-3,3])
                 plt.tight_layout()
                 plt.legend()
-                plt.savefig("plots/DecisionXY_"+str(i_plot)+".png")
+                plt.savefig("plots/DecisionXY/DecisionXY_"+str(i_plot)+".png")
+                plt.clf()
 
+                figure(num=None, figsize=(5, 3), dpi=200, facecolor='w', edgecolor='k')
                 plot_DecisionBoundary_2D(clf)
-                plt.savefig("plots/DecisionBoundary_"+str(i_plot)+".png")
+                plt.scatter(data_now[classes_train == 1,0],data_now[classes_train == 1,1],marker='o',facecolors='none', edgecolors="orange",label="mono-enriched",s=8)
+                plt.scatter(data_now[classes_train == 2,0],data_now[classes_train == 2,1],marker='^',facecolors='none', edgecolors="blue",label="multi-enriched",s=8)
+                plt.xlabel(ratios[abundances[0]].astype('U7'))
+                plt.ylabel(ratios[abundances[1]].astype('U7'))
+                plt.tight_layout()
+                plt.legend()
+                plt.savefig("plots/DecisionBoundary/DecisionBoundary_"+str(i_plot)+".png")
                 plt.clf()
 
 
